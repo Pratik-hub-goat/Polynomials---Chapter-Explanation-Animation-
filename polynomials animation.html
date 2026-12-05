@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>Polynomials — Class 9 Mathematics Animation</title>
+<style>
+  
+/* =========================================
+   POLYNOMIALS — CLASS 9 MATHS ANIMATION
+   CSS SECTION
+========================================= */
+
+/* ---------- GLOBAL SETTINGS ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #080d1b;
+  --background-light: #101a31;
+  --panel: #111d35;
+  --panel-light: #172744;
+
+  --cyan: #39dcff;
+  --blue: #648cff;
+  --purple: #a78bfa;
+  --pink: #ff76c8;
+  --yellow: #ffd166;
+  --green: #53e6b0;
+
+  --text: #f4f7ff;
+  --muted: #a5b3ce;
+  --border: rgba(147, 174, 230, 0.17);
+
+  --radius: 20px;
+  --transition: 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(49, 100, 200, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 35%,
+      rgba(137, 70, 200, 0.12),
+      transparent 32%
+    ),
+    var(--background);
+
+  color: var(--text);
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  overflow-x: hidden;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(57, 220, 255, 0.35);
+  color: white;
+}
+
+
+/* ---------- MAIN SHELL ---------- */
+
+.app-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  padding: 22px 24px 35px;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 19px 22px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: linear-gradient(
+    120deg,
+    rgba(20, 39, 72, 0.95),
+    rgba(17, 25, 49, 0.95)
+  );
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-icon {
+  width: 53px;
+  height: 53px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    var(--cyan),
+    var(--blue),
+    var(--purple)
+  );
+
+  color: #071225;
+  font-size: 32px;
+  font-weight: 900;
+
+  box-shadow: 0 0 24px rgba(57, 220, 255, 0.25);
+}
+
+.brand-area h1 {
+  font-size: clamp(21px, 4vw, 29px);
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+.header-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border: 1px solid rgba(57, 220, 255, 0.25);
+  border-radius: 30px;
+
+  color: var(--cyan);
+  background: rgba(57, 220, 255, 0.07);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.chapter-dot,
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+
+/* ---------- PROGRESS ---------- */
+
+.progress-section {
+  margin: 23px 2px 27px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--cyan),
+    var(--blue),
+    var(--purple)
+  );
+
+  box-shadow: 0 0 14px rgba(57, 220, 255, 0.4);
+
+  transition: width 0.45s ease;
+}
+
+
+/* ---------- MAIN CONTENT ---------- */
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+
+/* ---------- SCENE HEADING ---------- */
+
+.scene-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.scene-number {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(57, 220, 255, 0.35);
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(57, 220, 255, 0.17),
+    rgba(100, 140, 255, 0.1)
+  );
+
+  color: var(--cyan);
+
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.section-eyebrow {
+  color: var(--cyan);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.scene-heading h2 {
+  margin-top: 5px;
+
+  font-size: clamp(22px, 4vw, 31px);
+  line-height: 1.2;
+}
+
+.scene-heading-text > p:last-child {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* ---------- ANIMATION CONTAINER ---------- */
+
+.animation-container {
+  position: relative;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(100, 140, 255, 0.25);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(41, 91, 180, 0.18),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #101c36,
+      #0b1327 65%,
+      #11152e
+    );
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.25),
+    inset 0 0 50px rgba(64, 111, 205, 0.05);
+}
+
+.animation-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 34px 34px;
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+.animation-topline,
+.animation-bottomline {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 17px 20px;
+}
+
+.animation-tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.math-symbol-decoration {
+  color: rgba(167, 139, 250, 0.65);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.animation-stage {
+  position: relative;
+  z-index: 1;
+
+  min-height: 350px;
+  padding: 28px 20px;
+
+  display: grid;
+  place-items: center;
+}
+
+.scene-visual {
+  width: 100%;
+  min-height: 280px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  animation: sceneAppear 0.55s ease both;
+}
+
+.animation-bottomline {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+  color: rgba(165, 179, 206, 0.7);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.stage-maths-mark {
+  color: var(--cyan);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+
+/* ---------- WELCOME SCENE ---------- */
+
+.welcome-math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+
+  margin-bottom: 25px;
+}
+
+.floating-symbol {
+  min-width: 54px;
+  padding: 13px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  font-size: 24px;
+  font-weight: 900;
+
+  animation: floatSymbol 3s ease-in-out infinite;
+}
+
+.symbol-one {
+  color: var(--cyan);
+  animation-delay: 0s;
+}
+
+.symbol-two {
+  color: var(--yellow);
+  animation-delay: 0.2s;
+}
+
+.symbol-three {
+  color: var(--pink);
+  animation-delay: 0.4s;
+}
+
+.symbol-four {
+  color: var(--yellow);
+  animation-delay: 0.6s;
+}
+
+.symbol-five {
+  color: var(--green);
+  animation-delay: 0.8s;
+}
+
+.welcome-equation {
+  padding: 21px 30px;
+
+  border: 1px solid rgba(57, 220, 255, 0.3);
+  border-radius: 20px;
+
+  background: rgba(57, 220, 255, 0.06);
+
+  box-shadow: 0 0 35px rgba(57, 220, 255, 0.08);
+}
+
+.equation-label {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.equation-main {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  font-size: clamp(26px, 5vw, 43px);
+  font-weight: 900;
+}
+
+.equation-main span:nth-child(1) {
+  color: var(--cyan);
+}
+
+.equation-main span:nth-child(2),
+.equation-main span:nth-child(4) {
+  color: var(--yellow);
+}
+
+.equation-main span:nth-child(3) {
+  color: var(--pink);
+}
+
+.equation-main span:nth-child(5) {
+  color: var(--green);
+}
+
+.welcome-caption {
+  max-width: 420px;
+  margin-top: 20px;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ---------- EXPLANATION PANEL ---------- */
+
+.explanation-panel,
+.formula-panel,
+.narration-panel,
+.navigation-panel,
+.learning-reminder {
+  padding: 23px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: linear-gradient(
+    145deg,
+    rgba(19, 32, 58, 0.96),
+    rgba(14, 24, 45, 0.96)
+  );
+}
+
+.explanation-heading,
+.formula-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.explanation-icon,
+.formula-icon,
+.narration-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.explanation-icon {
+  color: var(--yellow);
+  background: rgba(255, 209, 102, 0.12);
+}
+
+.explanation-heading h3,
+.formula-heading h3,
+.narration-header h3,
+.navigation-heading h3 {
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.scene-explanation {
+  margin-top: 20px;
+
+  color: #d6def1;
+
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.key-point {
+  margin-top: 19px;
+  padding: 15px 17px;
+
+  border-left: 3px solid var(--yellow);
+  border-radius: 0 12px 12px 0;
+
+  background: rgba(255, 209, 102, 0.07);
+}
+
+.key-point-label {
+  color: var(--yellow);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.key-point p {
+  margin-top: 7px;
+
+  color: #e5e9f5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ---------- FORMULA PANEL ---------- */
+
+.formula-icon {
+  color: var(--cyan);
+  background: rgba(57, 220, 255, 0.1);
+
+  font-size: 25px;
+}
+
+.formula-content {
+  margin-top: 20px;
+}
+
+.formula-display {
+  padding: 22px 15px;
+
+  border: 1px solid rgba(57, 220, 255, 0.2);
+  border-radius: 15px;
+
+  background: rgba(57, 220, 255, 0.055);
+
+  color: var(--cyan);
+
+  text-align: center;
+  font-size: clamp(23px, 5vw, 36px);
+  font-weight: 900;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.formula-content p {
+  color: #d2dbef;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.formula-content ul,
+.formula-content ol {
+  padding-left: 22px;
+  margin-top: 12px;
+
+  color: #d2dbef;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.formula-content strong {
+  color: var(--yellow);
+}
+
+
+/* ---------- NARRATION PANEL ---------- */
+
+.narration-header,
+.narration-title-area {
+  display: flex;
+  align-items: center;
+}
+
+.narration-header {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.narration-title-area {
+  gap: 13px;
+}
+
+.narration-icon {
+  color: var(--green);
+  background: rgba(83, 230, 176, 0.1);
+}
+
+.narration-status {
+  padding: 7px 11px;
+
+  border: 1px solid rgba(83, 230, 176, 0.2);
+  border-radius: 20px;
+
+  color: var(--green);
+  background: rgba(83, 230, 176, 0.07);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+
+  margin-top: 23px;
+}
+
+.setting-item {
+  min-width: 0;
+}
+
+.setting-item label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.setting-item select {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 10px;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  background: #0b1428;
+  color: var(--text);
+
+  font-size: 12px;
+}
+
+.setting-item select option {
+  background: #0b1428;
+  color: white;
+}
+
+.voice-message {
+  margin-top: 15px;
+  padding: 11px 13px;
+
+  border: 1px solid rgba(100, 140, 255, 0.2);
+  border-radius: 10px;
+
+  background: rgba(100, 140, 255, 0.06);
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.voice-message.warning {
+  border-color: rgba(255, 209, 102, 0.3);
+  background: rgba(255, 209, 102, 0.07);
+  color: var(--yellow);
+}
+
+.voice-message.error {
+  border-color: rgba(255, 118, 118, 0.3);
+  background: rgba(255, 118, 118, 0.07);
+  color: #ff9999;
+}
+
+.voice-message.success {
+  border-color: rgba(83, 230, 176, 0.25);
+  background: rgba(83, 230, 176, 0.06);
+  color: var(--green);
+}
+
+.narration-text-box {
+  margin-top: 17px;
+  padding: 17px;
+
+  border: 1px solid rgba(83, 230, 176, 0.16);
+  border-radius: 14px;
+
+  background: rgba(83, 230, 176, 0.045);
+}
+
+.narration-text-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  color: var(--green);
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+#narrationLanguageLabel {
+  color: var(--muted);
+}
+
+.narration-text-box p {
+  margin-top: 12px;
+
+  color: #dce6f5;
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.audio-button {
+  min-height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.audio-button:hover {
+  border-color: rgba(57, 220, 255, 0.45);
+  background: rgba(57, 220, 255, 0.09);
+  transform: translateY(-2px);
+}
+
+.primary-audio-button {
+  border-color: transparent;
+
+  background: linear-gradient(
+    110deg,
+    #20b9e9,
+    #5279ef
+  );
+
+  color: #071225;
+}
+
+.primary-audio-button:hover {
+  background: linear-gradient(
+    110deg,
+    #55d9ff,
+    #7798ff
+  );
+}
+
+.control-icon {
+  font-size: 13px;
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+.navigation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.navigation-heading > span {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.main-navigation-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.navigation-button {
+  flex: 1;
+
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: var(--transition);
+}
+
+.navigation-button:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(57, 220, 255, 0.08);
+}
+
+.navigation-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.next-navigation-button {
+  border-color: rgba(57, 220, 255, 0.3);
+
+  background: linear-gradient(
+    110deg,
+    rgba(57, 220, 255, 0.15),
+    rgba(100, 140, 255, 0.14)
+  );
+
+  color: var(--cyan);
+}
+
+.scene-list-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 24px;
+  margin-bottom: 12px;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.scene-list-heading span:first-child {
+  color: var(--cyan);
+  letter-spacing: 1.2px;
+}
+
+.scene-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.scene-list button {
+  min-width: 0;
+  min-height: 43px;
+
+  padding: 9px 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 800;
+
+  transition: var(--transition);
+}
+
+.scene-list button:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.scene-list button.active {
+  border-color: var(--cyan);
+
+  background: linear-gradient(
+    135deg,
+    rgba(57, 220, 255, 0.2),
+    rgba(100, 140, 255, 0.2)
+  );
+
+  color: white;
+
+  box-shadow: 0 0 15px rgba(57, 220, 255, 0.1);
+}
+
+.scene-list button.completed {
+  border-color: rgba(83, 230, 176, 0.35);
+  color: var(--green);
+}
+
+
+/* ---------- LEARNING REMINDER ---------- */
+
+.learning-reminder {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  border-color: rgba(167, 139, 250, 0.2);
+
+  background: linear-gradient(
+    120deg,
+    rgba(116, 83, 190, 0.12),
+    rgba(25, 38, 70, 0.8)
+  );
+}
+
+.reminder-symbol {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  background: rgba(167, 139, 250, 0.13);
+  color: var(--purple);
+
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.learning-reminder h3 {
+  font-size: 15px;
+}
+
+.learning-reminder p {
+  margin-top: 6px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+.animation-footer {
+  margin-top: 30px;
+  padding: 25px 15px;
+
+  border-top: 1px solid var(--border);
+
+  text-align: center;
+}
+
+.footer-maths-symbols {
+  margin-bottom: 15px;
+
+  color: rgba(57, 220, 255, 0.7);
+
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.footer-maths-symbols span {
+  color: var(--yellow);
+  padding: 0 5px;
+}
+
+.animation-credit {
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.footer-brand {
+  margin-top: 6px;
+
+  color: var(--cyan);
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.footer-small {
+  margin-top: 11px;
+
+  color: var(--muted);
+  font-size: 10px;
+}
+
+
+/* ---------- ANIMATION EFFECTS ---------- */
+
+@keyframes sceneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(13px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatSymbol {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(57, 220, 255, 0.08);
+  }
+
+  50% {
+    box-shadow: 0 0 28px rgba(57, 220, 255, 0.2);
+  }
+}
+
+
+/* ---------- SCENE VISUAL ELEMENTS ----------
+   These reusable classes can be used by
+   JavaScript to build individual scenes.
+----------------------------------------- */
+
+.visual-card {
+  max-width: 100%;
+  padding: 18px 23px;
+
+  border: 1px solid var(--border);
+  border-radius: 17px;
+
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.visual-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: var(--cyan);
+
+  font-size: clamp(23px, 5vw, 38px);
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.visual-equation .plus,
+.visual-equation .minus,
+.visual-equation .equals {
+  color: var(--yellow);
+}
+
+.visual-equation .term-highlight {
+  color: var(--pink);
+}
+
+.visual-equation .constant {
+  color: var(--green);
+}
+
+.math-card-grid {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.math-card {
+  padding: 16px 10px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.math-card h4 {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.math-card p {
+  color: var(--cyan);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.math-card small {
+  display: block;
+  margin-top: 7px;
+
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.concept-label {
+  display: inline-block;
+
+  padding: 8px 13px;
+
+  border-radius: 30px;
+
+  background: rgba(57, 220, 255, 0.1);
+  color: var(--cyan);
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.concept-caption {
+  max-width: 550px;
+  margin: 15px auto 0;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.math-highlight {
+  color: var(--yellow);
+  font-weight: 900;
+}
+
+.math-cyan {
+  color: var(--cyan);
+  font-weight: 900;
+}
+
+.math-pink {
+  color: var(--pink);
+  font-weight: 900;
+}
+
+.math-green {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.math-purple {
+  color: var(--purple);
+  font-weight: 900;
+}
+
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 760px) {
+
+  .app-shell {
+    padding: 14px 13px 25px;
+  }
+
+  .top-header {
+    padding: 15px;
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 27px;
+  }
+
+  .chapter-label {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+
+  .animation-stage {
+    min-height: 310px;
+    padding: 20px 13px;
+  }
+
+  .scene-visual {
+    min-height: 260px;
+  }
+
+  .scene-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .explanation-panel,
+  .formula-panel,
+  .narration-panel,
+  .navigation-panel,
+  .learning-reminder {
+    padding: 19px;
+  }
+
+}
+
+@media (max-width: 520px) {
+
+  .top-header {
+    align-items: flex-start;
+  }
+
+  .brand-area {
+    gap: 10px;
+  }
+
+  .brand-area h1 {
+    font-size: 19px;
+  }
+
+  .header-subtitle {
+    max-width: 180px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .chapter-label {
+    font-size: 8px;
+    padding: 7px 8px;
+  }
+
+  .scene-heading {
+    gap: 12px;
+  }
+
+  .scene-number {
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+
+  .scene-heading h2 {
+    font-size: 22px;
+  }
+  .animation-topline,
+  .animation-bottomline {
+    padding: 13px;
+  }
+
+  .animation-stage {
+    min-height: 280px;
+  }
+
+  .welcome-equation {
+    padding: 17px 18px;
+  }
+
+  .welcome-math {
+    gap: 7px;
+  }
+
+  .floating-symbol {
+    min-width: 43px;
+    padding: 10px;
+    font-size: 19px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+ .setting-item select {
+    padding: 13px;
+  }
+
+  .audio-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .primary-audio-button {
+    grid-column: 1 / -1;
+  }
+
+  .audio-button {
+    padding: 11px 8px;
+  }
+
+  .scene-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .scene-list-heading {
+    font-size: 9px;
+  }
+
+  .main-navigation-buttons {
+    gap: 8px;
+  }
+
+  .navigation-button {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+
+  .math-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-reminder {
+    align-items: flex-start;
+  }
+
+}
+@media (max-width: 350px) {
+
+  .app-shell {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .chapter-label {
+    display: none;
+  }
+
+  .scene-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .equation-main {
+    gap: 6px;
+  }
+
+}
+
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+ 
+</style>
+</head>
+<body>
+<!-- =========================================
+     POLYNOMIALS — CLASS 9 MATHS ANIMATION
+     HTML SECTION
+========================================= -->
+
+<div class="app-shell">
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="brand-area">
+      <div class="brand-icon">∑</div>
+      <div>
+        <h1>POLYNOMIALS</h1>
+        <p class="header-subtitle">Class 9 Mathematics • Interactive Learning</p>
+      </div>
+    </div>
+
+    <div class="chapter-label">
+      <span class="chapter-dot"></span>
+      CHAPTER 02
+    </div>
+  </header>
+
+
+  <!-- PROGRESS SECTION -->
+  <section class="progress-section">
+    <div class="progress-info">
+      <span id="sceneCounter">Scene 1 of 30</span>
+      <span id="progressPercent">0% completed</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+  </section>
+
+
+  <!-- MAIN ANIMATION AREA -->
+  <main class="main-content">
+
+    <!-- SCENE HEADING -->
+    <section class="scene-heading">
+      <div class="scene-number" id="sceneNumber">01</div>
+
+      <div class="scene-heading-text">
+        <p class="section-eyebrow">MATHEMATICS ANIMATION</p>
+        <h2 id="sceneTitle">Welcome to Polynomials!</h2>
+        <p id="sceneSubtitle">
+          Discover the language of algebra.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ANIMATION CANVAS -->
+    <section class="animation-container">
+
+      <div class="animation-topline">
+        <span class="animation-tag">
+          <span class="live-dot"></span>
+          ANIMATION STAGE
+        </span>
+
+        <span class="math-symbol-decoration">x² + y²</span>
+      </div>
+
+      <div id="animationStage" class="animation-stage">
+
+        <!-- SCENE CONTENT WILL BE GENERATED BY JAVASCRIPT -->
+        <div class="scene-visual" id="sceneVisual">
+
+          <div class="welcome-math">
+            <div class="floating-symbol symbol-one">x²</div>
+            <div class="floating-symbol symbol-two">+</div>
+            <div class="floating-symbol symbol-three">3x</div>
+            <div class="floating-symbol symbol-four">−</div>
+            <div class="floating-symbol symbol-five">5</div>
+          </div>
+
+          <div class="welcome-equation">
+            <span class="equation-label">A POLYNOMIAL</span>
+            <div class="equation-main">
+              <span>3x²</span>
+              <span>+</span>
+              <span>2x</span>
+              <span>−</span>
+              <span>5</span>
+            </div>
+          </div>
+
+          <p class="welcome-caption">
+            Every term has a role. Every expression has a structure.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="animation-bottomline">
+        <span>EXPLORE • UNDERSTAND • MASTER</span>
+        <span class="stage-maths-mark">f(x)</span>
+      </div>
+
+    </section>
+
+
+    <!-- EXPLANATION PANEL -->
+    <section class="explanation-panel">
+
+      <div class="explanation-heading">
+        <div class="explanation-icon">✦</div>
+        <div>
+          <p class="section-eyebrow">LEARN THE CONCEPT</p>
+          <h3>Scene Explanation</h3>
+        </div>
+      </div>
+
+      <div id="sceneExplanation" class="scene-explanation">
+        Welcome to the world of polynomials! In this chapter, we will
+        explore algebraic expressions, their terms, coefficients,
+        degrees, zeroes, factorisation and important identities.
+      </div>
+
+      <div id="keyPoint" class="key-point">
+        <span class="key-point-label">KEY IDEA</span>
+        <p id="keyPointText">
+          Mathematics becomes easier when we understand the structure
+          behind an expression.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- FORMULA / EXAMPLE PANEL -->
+    <section id="formulaPanel" class="formula-panel">
+
+      <div class="formula-heading">
+        <span class="formula-icon">ƒ</span>
+        <div>
+          <p class="section-eyebrow">MATHEMATICAL VIEW</p>
+          <h3 id="formulaTitle">Example Expression</h3>
+        </div>
+      </div>
+
+      <div id="formulaContent" class="formula-content">
+        <div class="formula-display">
+          3x² + 2x − 5
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- NARRATION SECTION -->
+    <section class="narration-panel">
+
+      <div class="narration-header">
+        <div class="narration-title-area">
+          <div class="narration-icon">♫</div>
+          <div>
+            <p class="section-eyebrow">AUDIO LESSON</p>
+            <h3>Teacher's Narration</h3>
+          </div>
+        </div>
+
+        <span id="narrationStatus" class="narration-status">
+          READY
+        </span>
+      </div>
+
+
+      <!-- LANGUAGE SELECTOR -->
+      <div class="settings-grid">
+
+        <div class="setting-item">
+          <label for="languageSelect">Narration Language</label>
+
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+
+
+        <div class="setting-item">
+          <label for="voiceSelect">Available Voice</label>
+
+          <select id="voiceSelect">
+            <option value="">Detecting voices...</option>
+          </select>
+        </div>
+
+
+        <div class="setting-item">
+          <label for="speedSelect">Speaking Speed</label>
+
+          <select id="speedSelect">
+            <option value="0.75">Slow</option>
+            <option value="0.9" selected>Normal</option>
+            <option value="1">Natural</option>
+            <option value="1.15">Fast</option>
+          </select>
+        </div>
+
+      </div>
+
+
+      <!-- VOICE AVAILABILITY MESSAGE -->
+      <div id="voiceMessage" class="voice-message" role="status">
+        Checking the voices supported by your browser...
+      </div>
+
+
+      <!-- NARRATION TEXT -->
+      <div class="narration-text-box">
+
+        <div class="narration-text-heading">
+          <span>WHAT THE TEACHER SAYS</span>
+          <span id="narrationLanguageLabel">ENGLISH</span>
+        </div>
+
+        <p id="narrationText">
+          Welcome to our lesson on polynomials. Get ready to explore
+          the fascinating world of algebra!
+        </p>
+
+      </div>
+
+
+      <!-- AUDIO CONTROLS -->
+      <div class="audio-controls">
+
+        <button
+          id="playNarrationBtn"
+          class="audio-button primary-audio-button"
+          type="button">
+          <span class="control-icon">▶</span>
+          <span>Play Narration</span>
+        </button>
+
+        <button
+          id="pauseNarrationBtn"
+          class="audio-button"
+          type="button">
+          <span class="control-icon">Ⅱ</span>
+          <span>Pause</span>
+        </button>
+
+        <button
+          id="stopNarrationBtn"
+          class="audio-button"
+          type="button">
+          <span class="control-icon">■</span>
+          <span>Stop</span>
+        </button>
+
+        <button
+          id="restartNarrationBtn"
+          class="audio-button"
+          type="button">
+          <span class="control-icon">↻</span>
+          <span>Restart Scene Audio</span>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCENE NAVIGATION -->
+    <section class="navigation-panel">
+
+      <div class="navigation-heading">
+        <div>
+          <p class="section-eyebrow">YOUR LEARNING JOURNEY</p>
+          <h3>Scene Navigation</h3>
+        </div>
+
+        <span id="navigationCount">01 / 30</span>
+      </div>
+
+
+      <div class="main-navigation-buttons">
+
+        <button
+          id="previousSceneBtn"
+          class="navigation-button"
+          type="button">
+          <span>←</span>
+          Previous
+        </button>
+
+        <button
+          id="nextSceneBtn"
+          class="navigation-button next-navigation-button"
+          type="button">
+          Next Scene
+          <span>→</span>
+        </button>
+
+      </div>
+
+
+      <!-- SCENE LIST -->
+      <div class="scene-list-heading">
+        <span>ALL SCENES</span>
+        <span>Select any scene to explore it</span>
+      </div>
+
+      <div id="sceneList" class="scene-list">
+
+        <!-- SCENE BUTTONS WILL BE CREATED BY JAVASCRIPT -->
+
+      </div>
+
+    </section>
+
+
+    <!-- QUICK LEARNING REMINDER -->
+    <section class="learning-reminder">
+      <div class="reminder-symbol">∴</div>
+
+      <div>
+        <h3>Think Like a Mathematician</h3>
+        <p>
+          Don't just memorise formulas. Understand why they work,
+          observe the patterns and practise applying them.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="animation-footer">
+
+    <div class="footer-maths-symbols">
+      x² <span>+</span> y² <span>=</span> z²
+    </div>
+
+    <p class="animation-credit">Animation By Pratik Roy</p>
+    <p class="footer-brand">Study Extraordinary</p>
+
+    <p class="footer-small">
+      Animation rights owned by Pratik Digitals Dev
+    </p>
+
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    sceneCounter: $("sceneCounter"), progressPercent: $("progressPercent"),
+    progressBar: $("progressBar"), sceneNumber: $("sceneNumber"),
+    sceneTitle: $("sceneTitle"), sceneSubtitle: $("sceneSubtitle"),
+    sceneVisual: $("sceneVisual"), sceneExplanation: $("sceneExplanation"),
+    keyPointText: $("keyPointText"), formulaTitle: $("formulaTitle"),
+    formulaContent: $("formulaContent"), narrationStatus: $("narrationStatus"),
+    languageSelect: $("languageSelect"), voiceSelect: $("voiceSelect"),
+    speedSelect: $("speedSelect"), voiceMessage: $("voiceMessage"),
+    narrationLanguageLabel: $("narrationLanguageLabel"),
+    narrationText: $("narrationText"), play: $("playNarrationBtn"),
+    pause: $("pauseNarrationBtn"), stop: $("stopNarrationBtn"),
+    restart: $("restartNarrationBtn"), previous: $("previousSceneBtn"),
+    next: $("nextSceneBtn"), navigationCount: $("navigationCount"),
+    sceneList: $("sceneList")
+  };
+
+  const languages = {
+    en: {label:"ENGLISH", locale:"en-IN", name:"English"},
+    bn: {label:"বাংলা", locale:"bn-IN", name:"Bengali"},
+    hi: {label:"हिन्दी", locale:"hi-IN", name:"Hindi"}
+  };
+
+  const makeScene = (title, subtitle, explanation, key, formulaTitle, formula, visual, en, bn, hi) => ({
+    title, subtitle, explanation, key, formulaTitle, formula, visual,
+    narration: {en, bn, hi}
+  });
+
+  const scenes = [
+    makeScene("Welcome to Polynomials!","Discover the language of algebra.",
+      "A polynomial is an algebraic expression made from variables and coefficients, with variable powers that are non-negative integers. We will study terms, degree, zeroes, division, factorisation and identities.",
+      "Understand the structure of an expression instead of simply memorising formulas.",
+      "A polynomial",`<div class="formula-display">3x² + 2x − 5</div><p>Three terms: 3x², 2x and −5.</p>`,
+      `<div class="welcome-math"><div class="floating-symbol symbol-one">x²</div><div class="floating-symbol symbol-two">+</div><div class="floating-symbol symbol-three">3x</div><div class="floating-symbol symbol-four">−</div><div class="floating-symbol symbol-five">5</div></div><div class="welcome-equation"><span class="equation-label">WELCOME TO ALGEBRA</span><div class="equation-main"><span>3x²</span><span>+</span><span>2x</span><span>−</span><span>5</span></div></div><p class="welcome-caption">Thirty scenes. One exciting mathematical journey.</p>`,
+      "Welcome to our lesson on polynomials! We will explore algebraic expressions, discover their patterns and learn how to solve polynomial problems step by step.",
+      "পলিনোমিয়ালের ক্লাসে তোমাদের স্বাগত! আজ আমরা বীজগাণিতিক রাশি, তার পদ, সহগ, ঘাত, শূন্যক এবং বিভিন্ন সূত্র সহজভাবে শিখব। চলো, শুরু করি।",
+      "बहुपद के इस पाठ में आपका स्वागत है! आज हम बीजीय व्यंजक, उनके पद, गुणांक, घात, शून्यक और सर्वसमिकाएँ आसान तरीके से सीखेंगे। चलिए शुरू करते हैं।"),
+    makeScene("What Is an Algebraic Expression?","Letters and numbers work together.",
+      "An algebraic expression is formed using constants, variables and mathematical operations such as addition, subtraction and multiplication.",
+      "In 4x + 7, x is the variable, 4 is its coefficient and 7 is a constant.",
+      "An example",`<div class="formula-display">4x + 7</div><p>4x is the variable term and 7 is the constant term.</p>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>VARIABLE</h4><p>x</p><small>A changing value</small></div><div class="math-card"><h4>COEFFICIENT</h4><p>4</p><small>Number multiplying x</small></div><div class="math-card"><h4>CONSTANT</h4><p>7</p><small>Fixed number</small></div></div>`,
+      "Before understanding polynomials, let's understand algebraic expressions. An expression can contain numbers, variables and mathematical operations. Four x plus seven is one example.",
+      "পলিনোমিয়াল বোঝার আগে বীজগাণিতিক রাশি বুঝে নিই। এতে সংখ্যা, চলক এবং গাণিতিক চিহ্ন থাকতে পারে। যেমন, চার এক্স যোগ সাত।",
+      "बहुपद समझने से पहले बीजीय व्यंजक समझते हैं। इसमें संख्याएँ, चर और गणितीय संक्रियाएँ हो सकती हैं। जैसे, चार एक्स जमा सात।"),
+    makeScene("Understanding Terms","Separate an expression into its parts.",
+      "Terms are the parts of an expression separated by plus or minus signs. In 5x² + 3x − 8, the terms are 5x², 3x and −8.",
+      "The sign belongs to the term. The last term is −8, not just 8.",
+      "Terms of an expression",`<div class="formula-display">5x² + 3x − 8</div><ul><li>First term: 5x²</li><li>Second term: 3x</li><li>Third term: −8</li></ul>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>TERM 1</h4><p>5x²</p><small>Quadratic term</small></div><div class="math-card"><h4>TERM 2</h4><p>+3x</p><small>Linear term</small></div><div class="math-card"><h4>TERM 3</h4><p>−8</p><small>Constant term</small></div></div>`,
+      "Look carefully: five x squared plus three x minus eight. It has three terms. The plus and minus signs separate them. Remember, the sign is part of the term.",
+      "রাশিটা দেখো: পাঁচ এক্স বর্গ যোগ তিন এক্স বিয়োগ আট। এখানে তিনটি পদ আছে। যোগ বা বিয়োগ চিহ্ন দিয়ে পদ আলাদা হয়। চিহ্নটিও পদের অংশ।",
+      "ध्यान से देखिए: पाँच एक्स वर्ग जमा तीन एक्स घटा आठ। इसमें तीन पद हैं। जमा और घटा के चिह्न पदों को अलग करते हैं। चिह्न भी पद का हिस्सा है।"),
+    makeScene("What Makes an Expression a Polynomial?","The powers of the variable matter.",
+      "A polynomial in one variable has terms whose variable powers are non-negative integers. Coefficients may be real numbers.",
+      "Powers 0, 1, 2 and 3 are allowed. Negative or fractional powers are not allowed.",
+      "Polynomial or not?",`<div class="formula-display">2x² + 3x + 1</div><p>The powers are 2, 1 and 0, so this is a polynomial.</p>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>ALLOWED</h4><p>x³</p><small>Whole-number power</small></div><div class="math-card"><h4>NOT ALLOWED</h4><p>x⁻¹</p><small>Negative power</small></div><div class="math-card"><h4>NOT ALLOWED</h4><p>√x</p><small>Fractional power</small></div></div>`,
+      "The most important condition is the power of the variable. It must be a whole number including zero. So x squared is allowed, but one over x and square root of x are not polynomial terms.",
+      "সবচেয়ে জরুরি বিষয় হলো চলকের ঘাত। ঘাত শূন্য বা ধনাত্মক পূর্ণসংখ্যা হতে হবে। তাই এক্স বর্গ ঠিক আছে, কিন্তু এক্সের বিপরীত বা বর্গমূল পলিনোমিয়ালের পদ নয়।",
+      "सबसे ज़रूरी बात है चर की घात। घात शून्य या धनात्मक पूर्णांक होनी चाहिए। इसलिए एक्स वर्ग सही है, लेकिन एक बटा एक्स या वर्गमूल वाला पद बहुपद का पद नहीं है।"),
+    makeScene("Monomial, Binomial and Trinomial","Classify by the number of terms.",
+      "A monomial has one non-zero term, a binomial has two unlike terms, and a trinomial has three unlike terms.",
+      "Count the terms after simplifying the expression.",
+      "Three common types",`<div class="formula-display">7x² &nbsp; | &nbsp; x + 4 &nbsp; | &nbsp; x² + 3x + 2</div><p>One term, two terms and three terms.</p>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>MONOMIAL</h4><p>7x²</p><small>One term</small></div><div class="math-card"><h4>BINOMIAL</h4><p>x + 4</p><small>Two terms</small></div><div class="math-card"><h4>TRINOMIAL</h4><p>x²+3x+2</p><small>Three terms</small></div></div>`,
+      "We can classify polynomials by counting their terms. One term is a monomial, two terms make a binomial, and three terms make a trinomial. Simplify first, then count.",
+      "পদের সংখ্যা দেখে পলিনোমিয়ালকে ভাগ করা যায়। একটি পদ হলে মনোমিয়াল, দুটি হলে বাইনোমিয়াল, আর তিনটি হলে ট্রাইনোমিয়াল। আগে সরল করবে, তারপর পদ গুনবে।",
+      "पदों की संख्या से बहुपद के प्रकार पहचानते हैं। एक पद मोनोमियल, दो पद बाइनोमियल और तीन पद ट्रिनोमियल कहलाते हैं। पहले सरल कीजिए, फिर पद गिनिए।"),
+    makeScene("Coefficients and Like Terms","Identify the number multiplying each variable part.",
+      "The numerical factor of a term is its coefficient. Like terms have the same variable part with the same powers.",
+      "Combine like terms only; unlike terms cannot be added into one term.",
+      "Combine like terms",`<div class="formula-display">3x + 5x − 2 = 8x − 2</div><p>The coefficients 3 and 5 add because both terms contain x.</p>`,
+      `<div class="visual-card"><div class="visual-equation"><span class="math-pink">3x</span><span class="plus">+</span><span class="math-cyan">5x</span><span class="minus">−</span><span class="constant">2</span></div><div class="visual-equation math-green">= 8x − 2</div><p class="concept-caption">Like terms have matching variable parts.</p></div>`,
+      "The coefficient is the number multiplying the variable part. Three x and five x are like terms, so we add their coefficients and get eight x. The constant minus two stays separate.",
+      "চলকযুক্ত অংশের সঙ্গে যে সংখ্যা গুণ হয়, সেটাই সহগ। তিন এক্স আর পাঁচ এক্স সদৃশ পদ, তাই সহগ যোগ করে আট এক্স পাই। বিয়োগ দুই আলাদা থাকবে।",
+      "चर वाले भाग से गुणा होने वाली संख्या गुणांक है। तीन एक्स और पाँच एक्स सजातीय पद हैं, इसलिए गुणांक जोड़कर आठ एक्स मिलेगा। माइनस दो अलग रहेगा।"),
+    makeScene("Degree of a Polynomial","The highest power decides the degree.",
+      "For a non-zero polynomial in one variable, its degree is the greatest exponent of the variable after like terms have been combined.",
+      "The degree is determined by the highest power with a non-zero coefficient.",
+      "Find the degree",`<div class="formula-display">4x⁵ − 2x³ + x − 9</div><p>Highest power = 5, so degree = 5.</p>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>POWER 5</h4><p>4x⁵</p><small>Highest power</small></div><div class="math-card"><h4>POWER 3</h4><p>−2x³</p><small>Middle power</small></div><div class="math-card"><h4>POWER 0</h4><p>−9</p><small>Constant term</small></div></div>`,
+      "To find the degree, look for the highest power of x after combining like terms. Here the highest power is five, so the degree is five.",
+      "ঘাত বের করতে সদৃশ পদ একত্র করার পর এক্সের সবচেয়ে বড় ঘাতটি দেখবে। এখানে সর্বোচ্চ ঘাত পাঁচ, তাই ডিগ্রি পাঁচ।",
+      "घात निकालने के लिए सजातीय पद जोड़ने के बाद एक्स की सबसे बड़ी घात देखिए। यहाँ सबसे बड़ी घात पाँच है, इसलिए डिग्री पाँच है।"),
+    makeScene("Constant and Zero Polynomials","Special cases to remember.",
+      "A non-zero constant polynomial has degree zero. The zero polynomial has no defined degree in the usual school convention.",
+      "Do not assign degree zero to the zero polynomial.",
+      "Examples",`<div class="formula-display">p(x) = 7 &nbsp; → degree 0</div><div class="formula-display">p(x) = 0 &nbsp; → degree not defined</div>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>CONSTANT</h4><p>7</p><small>Degree zero</small></div><div class="math-card"><h4>ZERO POLYNOMIAL</h4><p>0</p><small>Degree not defined</small></div></div>`,
+      "A non-zero constant such as seven has degree zero. But the zero polynomial is a special case. Its degree is not defined in the usual Class Nine treatment.",
+      "সাতের মতো শূন্য নয় এমন ধ্রুবক পলিনোমিয়ালের ডিগ্রি শূন্য। কিন্তু শূন্য পলিনোমিয়াল আলাদা বিষয়। নবম শ্রেণির সাধারণ নিয়মে এর ডিগ্রি নির্ধারিত নয়।",
+      "सात जैसे शून्य से अलग स्थिर बहुपद की घात शून्य होती है। लेकिन शून्य बहुपद विशेष स्थिति है। कक्षा नौ के सामान्य नियम में इसकी घात परिभाषित नहीं है।"),
+    makeScene("Polynomials in More Than One Variable","Read powers across all variables.",
+      "A polynomial may contain more than one variable. For a term such as 3x²y, the total degree is the sum of the exponents, which is 2 + 1 = 3.",
+      "For a multivariable polynomial, the degree is the greatest total degree of its terms.",
+      "Total degree",`<div class="formula-display">3x²y + 2xy² + 5</div><p>Total degrees: 3, 3 and 0. Polynomial degree = 3.</p>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>3x²y</h4><p>2 + 1</p><small>Total degree 3</small></div><div class="math-card"><h4>2xy²</h4><p>1 + 2</p><small>Total degree 3</small></div><div class="math-card"><h4>5</h4><p>0</p><small>Constant term</small></div></div>`,
+      "When there is more than one variable, add the exponents in each term. Three x squared y has total degree three. Then choose the greatest total degree among all terms.",
+      "একাধিক চলক থাকলে প্রতিটি পদের ঘাত যোগ করবে। তিন এক্স বর্গ ওয়াই পদের মোট ঘাত তিন। সব পদের মধ্যে সর্বোচ্চ মোট ঘাতটাই পলিনোমিয়ালের ডিগ্রি।",
+      "एक से अधिक चर हों तो हर पद की घातों को जोड़िए। तीन एक्स वर्ग वाई की कुल घात तीन है। सभी पदों में सबसे बड़ी कुल घात ही बहुपद की घात होगी।"),
+    makeScene("Value of a Polynomial","Substitute a number for the variable.",
+      "If p(x) = x² + 2x + 1, then p(2) is found by replacing every x with 2 and simplifying.",
+      "Use brackets when substituting negative numbers.",
+      "Evaluate p(2)",`<div class="formula-display">p(2) = 2² + 2(2) + 1 = 9</div>`,
+      `<div class="visual-card"><div class="visual-equation">p(x) = x² + 2x + 1</div><div class="concept-label">PUT x = 2</div><div class="visual-equation math-green">4 + 4 + 1 = 9</div></div>`,
+      "To find the value of a polynomial, replace x with the given number. Here we put two in place of x. Four plus four plus one gives nine.",
+      "পলিনোমিয়ালের মান বের করতে এক্সের জায়গায় দেওয়া সংখ্যা বসাবে। এখানে এক্সের জায়গায় দুই বসালে চার যোগ চার যোগ এক, অর্থাৎ নয়।",
+      "बहुपद का मान निकालने के लिए एक्स की जगह दी गई संख्या रखिए। यहाँ एक्स की जगह दो रखने पर चार जमा चार जमा एक, यानी नौ मिलता है।"),
+    makeScene("Zero of a Polynomial","A zero makes the polynomial equal to zero.",
+      "A number a is called a zero of p(x) if p(a) = 0. For p(x) = x − 5, substituting x = 5 gives zero.",
+      "A zero is a value of the variable, not the zero polynomial itself.",
+      "Check the zero",`<div class="formula-display">p(x) = x − 5</div><div class="formula-display">p(5) = 5 − 5 = 0</div>`,
+      `<div class="visual-card"><div class="visual-equation">x − 5</div><div class="concept-label">SUBSTITUTE x = 5</div><div class="visual-equation math-green">5 − 5 = 0</div><p class="concept-caption">Therefore, 5 is a zero of p(x).</p></div>`,
+      "A zero of a polynomial is a number that makes its value zero. For x minus five, put five in place of x. The result is zero, so five is its zero.",
+      "যে সংখ্যা বসালে পলিনোমিয়ালের মান শূন্য হয়, সেটাই শূন্যক। এক্স বিয়োগ পাঁচে এক্সের জায়গায় পাঁচ বসালে শূন্য পাই। তাই পাঁচ হলো শূন্যক।",
+      "जिस संख्या को रखने पर बहुपद का मान शून्य हो जाए, वही शून्यक है। एक्स घटा पाँच में एक्स की जगह पाँच रखने पर शून्य मिलता है। इसलिए पाँच इसका शून्यक है।"),
+    makeScene("Zero of a Linear Polynomial","A linear polynomial has one zero.",
+      "For a linear polynomial ax + b, where a is non-zero, solve ax + b = 0. Its zero is x = −b/a.",
+      "The coefficient a must be non-zero for the expression to be linear.",
+      "Formula for the zero",`<div class="formula-display">ax + b = 0</div><div class="formula-display">x = −b/a</div><p>Example: 2x − 6 = 0 gives x = 3.</p>`,
+      `<div class="visual-card"><div class="visual-equation">2x − 6 = 0</div><div class="concept-label">ADD 6, THEN DIVIDE BY 2</div><div class="visual-equation math-green">2x = 6 → x = 3</div></div>`,
+      "For a linear polynomial a x plus b, set it equal to zero. Move b to the other side and divide by a. The zero is minus b over a. In our example, the zero is three.",
+      "লিনিয়ার পলিনোমিয়াল এ এক্স যোগ বি-কে শূন্যের সমান করবে। তারপর বি-কে অন্য পাশে নিয়ে এ দিয়ে ভাগ করবে। শূন্যক হলো মাইনাস বি ভাগ এ। উদাহরণে শূন্যক তিন।",
+      "रैखिक बहुपद ए एक्स जमा बी को शून्य के बराबर रखिए। फिर बी को दूसरी तरफ ले जाकर ए से भाग दीजिए। शून्यक माइनस बी बटा ए होगा। उदाहरण में शून्यक तीन है।"),
+    makeScene("Polynomial Division","Divide one polynomial by another.",
+      "Polynomial division gives a quotient and a remainder. The remainder must have degree less than the degree of the divisor, unless it is zero.",
+      "Check division by using dividend = divisor × quotient + remainder.",
+      "Division algorithm",`<div class="formula-display">p(x) = g(x)q(x) + r(x)</div><p>Dividend = Divisor × Quotient + Remainder.</p>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>DIVIDEND</h4><p>p(x)</p></div><div class="math-card"><h4>DIVISOR</h4><p>g(x)</p></div><div class="math-card"><h4>QUOTIENT</h4><p>q(x)</p></div></div><div class="concept-label">PLUS REMAINDER r(x)</div>`,
+      "Polynomial division is similar to ordinary number division. We get a quotient and a remainder. The dividend equals divisor times quotient plus remainder.",
+      "পলিনোমিয়ালের ভাগ সাধারণ সংখ্যার ভাগের মতো। এখানে ভাগফল ও ভাগশেষ পাই। ভাজ্য সমান ভাজক গুণ ভাগফল যোগ ভাগশেষ।",
+      "बहुपद का भाग सामान्य संख्या के भाग जैसा है। इसमें भागफल और शेष मिलता है। भाज्य बराबर भाजक गुणा भागफल जमा शेष।"),
+    makeScene("Division Algorithm: Example","Verify quotient and remainder.",
+      "Consider 3x² + x + 1 divided by 3x + 1. The quotient is x and the remainder is 1 because (3x + 1)x + 1 = 3x² + x + 1.",
+      "Multiply the divisor by the quotient and add the remainder to check.",
+      "Worked example",`<div class="formula-display">3x² + x + 1 = (3x + 1)(x) + 1</div><p>Quotient = x; Remainder = 1.</p>`,
+      `<div class="visual-card"><div class="visual-equation">3x² + x + 1</div><div class="visual-equation math-green">= (3x + 1) × x + 1</div><div class="math-card-grid"><div class="math-card"><h4>QUOTIENT</h4><p>x</p></div><div class="math-card"><h4>REMAINDER</h4><p>1</p></div></div></div>`,
+      "Let's verify this division. Multiply three x plus one by x. We get three x squared plus x. Add the remainder one and we get the original polynomial.",
+      "ভাগটা যাচাই করি। তিন এক্স যোগ এক-কে এক্স দিয়ে গুণ করলে তিন এক্স বর্গ যোগ এক্স পাই। এবার ভাগশেষ এক যোগ করলে আসল ভাজ্য ফিরে আসে।",
+      "भाग की जाँच करते हैं। तीन एक्स जमा एक को एक्स से गुणा करने पर तीन एक्स वर्ग जमा एक्स मिलता है। अब शेष एक जोड़ने पर मूल भाज्य वापस मिल जाता है।"),
+    makeScene("Degree of the Remainder","A useful condition in polynomial division.",
+      "In the division algorithm, the remainder is either zero or has degree strictly less than the degree of the divisor. This helps us check whether a division result is possible.",
+      "The degree of the remainder must be smaller than the degree of the divisor.",
+      "Remainder condition",`<div class="formula-display">r(x) = 0 &nbsp; or &nbsp; degree r(x) < degree g(x)</div><p>Here g(x) is the divisor and r(x) is the remainder.</p>`,
+      `<div class="visual-card"><div class="concept-label">DIVISOR DEGREE</div><div class="visual-equation math-cyan">3</div><div class="concept-label">REMAINDER DEGREE</div><div class="visual-equation math-green">0, 1 or 2</div><p class="concept-caption">The remainder degree must be lower.</p></div>`,
+      "One important rule: the degree of the remainder must be smaller than the degree of the divisor. The remainder can also be zero. This condition helps us check our answer.",
+      "একটি জরুরি নিয়ম হলো, ভাগশেষের ডিগ্রি ভাজকের ডিগ্রির চেয়ে ছোট হবে। ভাগশেষ শূন্যও হতে পারে। এই নিয়ম দিয়ে উত্তর যাচাই করা যায়।",
+      "एक ज़रूरी नियम है: शेषफल की घात भाजक की घात से छोटी होनी चाहिए। शेषफल शून्य भी हो सकता है। इस नियम से हम उत्तर जाँच सकते हैं।"),
+    makeScene("Remainder Theorem","Find the remainder without long division.",
+      "If a polynomial p(x) is divided by x − a, the remainder is p(a).",
+      "For divisor x + a, substitute x = −a.",
+      "Remainder theorem",`<div class="formula-display">Remainder on division by (x − a) = p(a)</div>`,
+      `<div class="visual-card"><div class="visual-equation">p(x) ÷ (x − a)</div><div class="concept-label">PUT x = a</div><div class="visual-equation math-green">Remainder = p(a)</div></div>`,
+      "The remainder theorem is a shortcut. When the divisor is x minus a, simply substitute a into the polynomial. The value p of a is the remainder.",
+      "রিমেইন্ডার থিওরেমে সহজ নিয়ম আছে। ভাজক যদি এক্স বিয়োগ এ হয়, তাহলে পলিনোমিয়ালে এক্সের জায়গায় এ বসাবে। পি অফ এ-ই ভাগশেষ।",
+      "शेषफल प्रमेय एक आसान तरीका है। यदि भाजक एक्स घटा ए है, तो बहुपद में एक्स की जगह ए रखिए। पी ऑफ ए ही शेषफल होगा।"),
+    makeScene("Remainder Theorem: Example","Apply the theorem step by step.",
+      "Let p(x) = x² + 3x + 2. When divided by x − 1, the remainder is p(1) = 1 + 3 + 2 = 6.",
+      "Substitute the number that makes the divisor zero.",
+      "Find the remainder",`<div class="formula-display">p(1) = 1² + 3(1) + 2 = 6</div><p>Remainder = 6.</p>`,
+      `<div class="visual-card"><div class="visual-equation">p(x) = x² + 3x + 2</div><div class="concept-label">DIVISOR: x − 1</div><div class="visual-equation">p(1) = 1 + 3 + 2</div><div class="visual-equation math-green">R = 6</div></div>`,
+      "The divisor is x minus one, so we substitute one. One squared plus three times one plus two equals six. Therefore, the remainder is six.",
+      "ভাজক এক্স বিয়োগ এক, তাই এক বসাব। একের বর্গ যোগ তিন গুণ এক যোগ দুই সমান ছয়। সুতরাং ভাগশেষ ছয়।",
+      "भाजक एक्स घटा एक है, इसलिए एक रखेंगे। एक का वर्ग जमा तीन गुणा एक जमा दो बराबर छह। इसलिए शेषफल छह है।"),
+    makeScene("Factor Theorem","Connect factors with zeroes.",
+      "x − a is a factor of p(x) if and only if p(a) = 0. This is the factor theorem.",
+      "If p(a) is not zero, x − a is not a factor.",
+      "Factor theorem",`<div class="formula-display">x − a is a factor ⇔ p(a) = 0</div>`,
+      `<div class="visual-card"><div class="visual-equation">p(a) = 0</div><div class="concept-label">THEN</div><div class="visual-equation math-green">(x − a) IS A FACTOR</div></div>`,
+      "The factor theorem is closely related to the remainder theorem. If substituting a gives zero, then x minus a divides the polynomial exactly. So it is a factor.",
+      "ফ্যাক্টর থিওরেম রিমেইন্ডার থিওরেমের সঙ্গে সম্পর্কিত। এ বসালে যদি মান শূন্য হয়, তাহলে এক্স বিয়োগ এ দিয়ে নিঃশেষে ভাগ হবে। তাই এটি উৎপাদক।",
+      "गुणनखंड प्रमेय शेषफल प्रमेय से जुड़ा है। ए रखने पर यदि मान शून्य आए, तो एक्स घटा ए से बहुपद पूरा विभाजित होगा। इसलिए यह गुणनखंड है।"),
+    makeScene("Testing a Factor","Is x + 2 a factor of x² − 4?",
+      "For p(x) = x² − 4, test x + 2 by substituting x = −2. We get p(−2) = 4 − 4 = 0, so x + 2 is a factor.",
+      "For a factor x + 2, use a = −2.",
+      "Factor test",`<div class="formula-display">p(−2) = (−2)² − 4 = 0</div><p>Therefore, x + 2 is a factor.</p>`,
+      `<div class="visual-card"><div class="visual-equation">p(x) = x² − 4</div><div class="concept-label">TEST x + 2: PUT x = −2</div><div class="visual-equation math-green">4 − 4 = 0 ✓</div></div>`,
+      "To test x plus two, put minus two into the polynomial. The result is zero. By the factor theorem, x plus two is a factor.",
+      "এক্স যোগ দুই পরীক্ষা করতে এক্সের জায়গায় মাইনাস দুই বসাও। মান শূন্য হয়। ফ্যাক্টর থিওরেম অনুযায়ী এক্স যোগ দুই একটি উৎপাদক।",
+      "एक्स जमा दो जाँचने के लिए एक्स की जगह माइनस दो रखिए। मान शून्य आता है। गुणनखंड प्रमेय के अनुसार एक्स जमा दो एक गुणनखंड है।"),
+    makeScene("Finding an Unknown Coefficient","Use the factor theorem to find k.",
+      "If x − 1 is a factor of p(x) = x² + kx + 2, then p(1) = 0. Thus 1 + k + 2 = 0 and k = −3.",
+      "Substitute the zero of the proposed factor.",
+      "Find k",`<div class="formula-display">1 + k + 2 = 0</div><div class="formula-display">k = −3</div>`,
+      `<div class="visual-card"><div class="visual-equation">p(1) = 1 + k + 2</div><div class="visual-equation math-green">k + 3 = 0 → k = −3</div></div>`,
+      "We are told that x minus one is a factor. So one must be a zero. Substitute one, set the result equal to zero, and solve. We get k equals minus three.",
+      "বলা হয়েছে এক্স বিয়োগ এক একটি উৎপাদক। তাই এক শূন্যক হবে। এক বসিয়ে মান শূন্যের সমান করলে পাই কে সমান মাইনাস তিন।",
+      "दिया है कि एक्स घटा एक गुणनखंड है। इसलिए एक शून्यक होगा। एक रखने पर मान शून्य के बराबर करें। हमें के बराबर माइनस तीन मिलता है।"),
+    makeScene("Factorising a Quadratic","Split the middle term carefully.",
+      "To factorise 6x² + 17x + 5, split 17x as 15x + 2x, then group the terms: 3x(2x + 5) + 1(2x + 5).",
+      "The two split coefficients multiply to a × c and add to b.",
+      "Factorisation",`<div class="formula-display">6x² + 17x + 5 = (3x + 1)(2x + 5)</div>`,
+      `<div class="visual-card"><div class="visual-equation">6x² + 15x + 2x + 5</div><div class="visual-equation">= 3x(2x + 5) + 1(2x + 5)</div><div class="visual-equation math-green">= (3x + 1)(2x + 5)</div></div>`,
+      "For this quadratic, split seventeen x into fifteen x and two x. Group the terms and take common factors. Both groups contain two x plus five, giving the final factorisation.",
+      "এই দ্বিঘাত রাশিতে সতেরো এক্স-কে পনেরো এক্স আর দুই এক্স-এ ভাঙব। তারপর গ্রুপ করে সাধারণ উৎপাদক নেব। শেষে পাই তিন এক্স যোগ এক গুণ দুই এক্স যোগ পাঁচ।",
+      "इस द्विघात में सत्रह एक्स को पंद्रह एक्स और दो एक्स में बाँटिए। फिर समूह बनाकर सार्व गुणनखंड लीजिए। अंतिम गुणनखंड होंगे तीन एक्स जमा एक और दो एक्स जमा पाँच।"),
+    makeScene("Factorising a Cubic Polynomial","Use a known zero to reduce the degree.",
+      "The polynomial x³ − 6x² + 11x − 6 has zeroes 1, 2 and 3. Its factorised form is (x − 1)(x − 2)(x − 3).",
+      "A cubic polynomial can have at most three zeroes.",
+      "Cubic factorisation",`<div class="formula-display">x³ − 6x² + 11x − 6</div><div class="formula-display">= (x − 1)(x − 2)(x − 3)</div>`,
+      `<div class="math-card-grid"><div class="math-card"><h4>ZERO 1</h4><p>1</p><small>Factor x − 1</small></div><div class="math-card"><h4>ZERO 2</h4><p>2</p><small>Factor x − 2</small></div><div class="math-card"><h4>ZERO 3</h4><p>3</p><small>Factor x − 3</small></div></div>`,
+      "This cubic has three simple zeroes: one, two and three. Each zero gives a factor. Put the three factors together to get the factorised form.",
+      "এই ঘন পলিনোমিয়ালের তিনটি শূন্যক হলো এক, দুই ও তিন। প্রতিটি শূন্যক থেকে একটি উৎপাদক পাই। তিনটি উৎপাদক একসঙ্গে লিখলেই গুণনীয়ক রূপ পাওয়া যায়।",
+      "इस घन बहुपद के तीन सरल शून्यक हैं: एक, दो और तीन। हर शून्यक से एक गुणनखंड मिलता है। तीनों को साथ लिखने पर गुणनखंड रूप मिलता है।"),
+    makeScene("Identity 1: Square of a Sum","Expand the brackets.",
+      "The square of a + b is a² + 2ab + b². It follows by multiplying (a + b) by itself.",
+      "The middle term is positive: plus 2ab.",
+      "First identity",`<div class="formula-display">(a + b)² = a² + 2ab + b²</div>`,
+      `<div class="visual-card"><div class="visual-equation">(a + b)(a + b)</div><div class="visual-equation math-green">a² + 2ab + b²</div></div>`,
+      "The first identity is the square of a sum. Multiply a plus b by a plus b. We get a squared plus two a b plus b squared.",
+      "প্রথম সূত্রটি যোগের বর্গ। এ যোগ বি-কে আবার এ যোগ বি দিয়ে গুণ করলে পাই এ বর্গ যোগ দুই এ বি যোগ বি বর্গ।",
+      "पहली सर्वसमिका योग का वर्ग है। ए जमा बी को फिर से ए जमा बी से गुणा करने पर ए वर्ग जमा दो ए बी जमा बी वर्ग मिलता है।"),
+    makeScene("Identity 2: Square of a Difference","The middle term changes sign.",
+      "The square of a − b is a² − 2ab + b². The last term remains positive because (−b)² = b².",
+      "Only the middle term is negative.",
+      "Second identity",`<div class="formula-display">(a − b)² = a² − 2ab + b²</div>`,
+      `<div class="visual-card"><div class="visual-equation">(a − b)(a − b)</div><div class="visual-equation math-pink">a² − 2ab + b²</div></div>`,
+      "For the square of a difference, the middle term becomes negative. The last term is still positive because minus b multiplied by minus b gives plus b squared.",
+      "বিয়োগের বর্গে মাঝের পদটি ঋণাত্মক হয়। শেষ পদটি ধনাত্মকই থাকে, কারণ মাইনাস বি গুণ মাইনাস বি সমান প্লাস বি বর্গ।",
+      "अंतर के वर्ग में बीच वाला पद ऋणात्मक होता है। आखिरी पद धनात्मक रहता है, क्योंकि माइनस बी गुणा माइनस बी बराबर प्लस बी वर्ग।"),
+    makeScene("Identity 3: Difference of Two Squares","A useful factorisation identity.",
+      "The difference of two squares is a² − b² = (a + b)(a − b).",
+      "This is not the same as (a − b)².",
+      "Third identity",`<div class="formula-display">a² − b² = (a + b)(a − b)</div>`,
+      `<div class="visual-card"><div class="visual-equation">a² − b²</div><div class="concept-label">FACTORS</div><div class="visual-equation math-green">(a + b)(a − b)</div></div>`,
+      "The third identity is the difference of two squares. It factorises a squared minus b squared into a plus b multiplied by a minus b.",
+      "তৃতীয় সূত্রটি দুটি বর্গের অন্তর। এ বর্গ বিয়োগ বি বর্গকে এ যোগ বি এবং এ বিয়োগ বি-এর গুণফল হিসেবে লেখা যায়।",
+      "तीसरी सर्वसमिका दो वर्गों का अंतर है। ए वर्ग घटा बी वर्ग को ए जमा बी और ए घटा बी के गुणनफल के रूप में लिखते हैं।"),
+    makeScene("Identity 4: Product of Two Binomials","Expand using the cross terms.",
+      "The product (x + a)(x + b) equals x² + (a + b)x + ab.",
+      "The coefficient of x is the sum a + b; the constant is ab.",
+      "Fourth identity",`<div class="formula-display">(x + a)(x + b) = x² + (a + b)x + ab</div>`,
+      `<div class="visual-card"><div class="visual-equation">(x + a)(x + b)</div><div class="visual-equation math-green">x² + (a + b)x + ab</div></div>`,
+      "Multiply each term in the first bracket by each term in the second. Combine the two x terms. The result is x squared plus a plus b times x plus a b.",
+      "প্রথম বন্ধনীর প্রতিটি পদকে দ্বিতীয় বন্ধনীর প্রতিটি পদের সঙ্গে গুণ করো। দুটি এক্স পদ একত্র করো। ফল হলো এক্স বর্গ যোগ এ যোগ বি গুণ এক্স যোগ এ বি।",
+      "पहले कोष्ठक के हर पद को दूसरे कोष्ठक के हर पद से गुणा कीजिए। दोनों एक्स वाले पद जोड़िए। परिणाम है एक्स वर्ग जमा ए जमा बी गुणा एक्स जमा ए बी।"),
+    makeScene("Identity 5: Square of Three Terms","Remember all three cross-products.",
+      "The square of a + b + c is a² + b² + c² + 2ab + 2bc + 2ca.",
+      "There are three squared terms and three doubled pairwise products.",
+      "Fifth identity",`<div class="formula-display">(a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca</div>`,
+      `<div class="visual-card"><div class="visual-equation">a² + b² + c²</div><div class="concept-label">PLUS DOUBLE EACH PAIR</div><div class="visual-equation math-green">2ab + 2bc + 2ca</div></div>`,
+      "For three terms, square each term and then add twice every pairwise product. That gives three square terms and three cross terms.",
+      "তিনটি পদের বর্গে প্রতিটি পদের বর্গ নেবে, তারপর প্রতিটি জোড়ার গুণফলের দ্বিগুণ যোগ করবে। তাই তিনটি বর্গপদ ও তিনটি ক্রস পদ থাকবে।",
+      "तीन पदों के योग का वर्ग करने पर हर पद का वर्ग और हर जोड़ी के गुणनफल का दोगुना जोड़ते हैं। इसलिए तीन वर्ग पद और तीन क्रॉस पद मिलते हैं।"),
+    makeScene("Identity 6: Cube of a Sum","A cube identity.",
+      "The cube of a + b is a³ + b³ + 3ab(a + b).",
+      "The extra term is 3ab multiplied by the sum a + b.",
+      "Sixth identity",`<div class="formula-display">(a + b)³ = a³ + b³ + 3ab(a + b)</div>`,
+      `<div class="visual-card"><div class="visual-equation">(a + b)³</div><div class="visual-equation math-green">a³ + b³ + 3ab(a + b)</div></div>`,
+      "The cube of a sum has two cube terms and one extra term: three a b times a plus b. Learn the complete identity rather than just the first two terms.",
+      "যোগের ঘনে দুটি ঘন পদ থাকে, সঙ্গে আরও একটি পদ: তিন এ বি গুণ এ যোগ বি। শুধু প্রথম দুটি পদ নয়, পুরো সূত্রটি মনে রাখবে।",
+      "योग के घन में दो घन पद और एक अतिरिक्त पद होता है: तीन ए बी गुणा ए जमा बी। केवल पहले दो पद नहीं, पूरी सर्वसमिका याद रखिए।"),
+    makeScene("Identity 7: Cube of a Difference","Watch the signs carefully.",
+      "The cube of a − b is a³ − b³ − 3ab(a − b).",
+      "The signs in this identity differ from the cube-of-a-sum identity.",
+      "Seventh identity",`<div class="formula-display">(a − b)³ = a³ − b³ − 3ab(a − b)</div>`,
+      `<div class="visual-card"><div class="visual-equation">(a − b)³</div><div class="visual-equation math-pink">a³ − b³ − 3ab(a − b)</div></div>`,
+      "For the cube of a difference, use a cubed minus b cubed, then subtract three a b times a minus b. Be careful with the signs.",
+      "বিয়োগের ঘনে এ ঘন বিয়োগ বি ঘন, তারপর তিন এ বি গুণ এ বিয়োগ বি বিয়োগ হবে। চিহ্নগুলোর দিকে খেয়াল রাখবে।",
+      "अंतर के घन में ए घन घटा बी घन, फिर तीन ए बी गुणा ए घटा बी घटाते हैं। चिह्नों का ध्यान रखिए।"),
+    makeScene("Identity 8 and Final Revision","The three-cube identity and chapter recap.",
+      "a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). If a + b + c = 0, then a³ + b³ + c³ = 3abc.",
+      "When a + b + c = 0, use the special result a³ + b³ + c³ = 3abc.",
+      "Eighth identity",`<div class="formula-display">a³ + b³ + c³ − 3abc</div><div class="formula-display">= (a + b + c)(a² + b² + c² − ab − bc − ca)</div><p><strong>Special case:</strong> If a + b + c = 0, then a³ + b³ + c³ = 3abc.</p>`,
+      `<div class="visual-card"><p class="concept-label">EIGHTH IDENTITY</p><div class="visual-equation">a³ + b³ + c³ − 3abc</div><div class="concept-label">FACTORS</div><div class="visual-equation math-green">(a + b + c)(a² + b² + c² − ab − bc − ca)</div><div class="concept-label">SPECIAL CASE: a + b + c = 0</div><div class="visual-equation math-pink">a³ + b³ + c³ = 3abc</div></div>`,
+      "Our final identity connects the sum of three cubes with the sum of the variables. Remember the special case: if a plus b plus c is zero, the sum of their cubes is three a b c. Well done! You have completed the main ideas in this animation.",
+      "শেষ সূত্রটি তিনটি ঘনের যোগের সঙ্গে তিনটি চলকের যোগকে যুক্ত করে। বিশেষ ক্ষেত্রটি মনে রাখবে: এ যোগ বি যোগ সি শূন্য হলে, তিনটি ঘনের যোগ সমান তিন এ বি সি। খুব ভালো! এই অ্যানিমেশনের মূল বিষয়গুলো শেষ হলো।",
+      "आखिरी सर्वसमिका तीन घनों के योग को तीन चरों के योग से जोड़ती है। विशेष स्थिति याद रखिए: ए जमा बी जमा सी शून्य हो, तो तीनों घनों का योग तीन ए बी सी होगा। बहुत अच्छा! इस एनीमेशन के मुख्य विषय पूरे हुए।")
+  ];
+
+  let currentScene = 0;
+  let selectedLanguage = el.languageSelect.value || "en";
+  let voices = [];
+  let currentVoice = null;
+  let autoAdvance = false;
+  let speaking = false;
+  let token = 0;
+  let lastUtterance = null;
+  let lastSpokenScene = -1;
+
+  function setStatus(text) { el.narrationStatus.textContent = text; }
+
+  function stopSpeech(disableAdvance = true) {
+    token++;
+    if (disableAdvance) autoAdvance = false;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    speaking = false;
+    lastUtterance = null;
+    setStatus("READY");
+  }
+
+  function matchingVoices() {
+    const prefix = selectedLanguage === "en" ? "en" : selectedLanguage;
+    return voices.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
+  }
+
+  function refreshVoices() {
+    if (!("speechSynthesis" in window)) {
+      el.voiceSelect.innerHTML = '<option value="">Not supported</option>';
+      el.voiceMessage.className = "voice-message error";
+      el.voiceMessage.textContent = "Speech synthesis is not supported in this browser. Scene text is still available to read.";
+      return;
+    }
+    voices = window.speechSynthesis.getVoices() || [];
+    const matches = matchingVoices();
+    el.voiceSelect.innerHTML = "";
+    if (!matches.length) {
+      el.voiceSelect.innerHTML = '<option value="">No matching voice found</option>';
+      currentVoice = null;
+      el.voiceMessage.className = "voice-message warning";
+      el.voiceMessage.textContent = `No ${languages[selectedLanguage].name} voice is available on this device/browser. Choose another language only if you want to hear that language; no substitute voice will be used.`;
+      return;
+    }
+    matches.forEach((voice, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = `${voice.name} (${voice.lang})`;
+      el.voiceSelect.appendChild(option);
+    });
+    currentVoice = matches[0];
+    el.voiceSelect.value = "0";
+    el.voiceMessage.className = "voice-message success";
+    el.voiceMessage.textContent = `${matches.length} ${languages[selectedLanguage].name} voice${matches.length === 1 ? "" : "s"} available. Voice availability depends on your device and browser.`;
+  }
+
+  function updateNarrationText() {
+    const scene = scenes[currentScene];
+    el.narrationText.textContent = scene.narration[selectedLanguage];
+    el.narrationLanguageLabel.textContent = languages[selectedLanguage].label;
+  }
+
+  function renderScene() {
+    const scene = scenes[currentScene];
+    const total = scenes.length;
+    const number = currentScene + 1;
+    el.sceneCounter.textContent = `Scene ${number} of ${total}`;
+    el.progressPercent.textContent = `${Math.round(number / total * 100)}% completed`;
+    el.progressBar.style.width = `${number / total * 100}%`;
+    el.sceneNumber.textContent = String(number).padStart(2, "0");
+    el.sceneTitle.textContent = scene.title;
+    el.sceneSubtitle.textContent = scene.subtitle;
+    el.sceneVisual.innerHTML = scene.visual;
+    el.sceneExplanation.textContent = scene.explanation;
+    el.keyPointText.textContent = scene.key;
+    el.formulaTitle.textContent = scene.formulaTitle;
+    el.formulaContent.innerHTML = scene.formula;
+    el.navigationCount.textContent = `${String(number).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+    el.previous.disabled = currentScene === 0;
+    el.next.disabled = currentScene === total - 1;
+    updateNarrationText();
+    [...el.sceneList.querySelectorAll("button")].forEach((button, index) => {
+      button.classList.toggle("active", index === currentScene);
+      button.classList.toggle("completed", index < currentScene);
+      button.setAttribute("aria-current", index === currentScene ? "step" : "false");
+    });
+  }
+
+  function goToScene(index, manual = true) {
+    if (index < 0 || index >= scenes.length) return;
+    if (manual) stopSpeech(true);
+    currentScene = index;
+    renderScene();
+    if (manual) window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  function buildSceneButtons() {
+    const fragment = document.createDocumentFragment();
+    scenes.forEach((scene, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(index + 1).padStart(2, "0");
+      button.title = scene.title;
+      button.setAttribute("aria-label", `Go to scene ${index + 1}: ${scene.title}`);
+      button.addEventListener("click", () => goToScene(index, true));
+      fragment.appendChild(button);
+    });
+    el.sceneList.replaceChildren(fragment);
+  }
+
+  function speakCurrentScene() {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      el.voiceMessage.className = "voice-message error";
+      el.voiceMessage.textContent = "Speech is unavailable in this browser. You can still read the narration text.";
+      return;
+    }
+    const candidates = matchingVoices();
+    if (!candidates.length || !currentVoice) {
+      el.voiceMessage.className = "voice-message warning";
+      el.voiceMessage.textContent = `No ${languages[selectedLanguage].name} voice is available. Please choose a language with an installed voice.`;
+      setStatus("VOICE UNAVAILABLE");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const myToken = ++token;
+    const utterance = new SpeechSynthesisUtterance(scenes[currentScene].narration[selectedLanguage]);
+    utterance.lang = currentVoice.lang || languages[selectedLanguage].locale;
+    utterance.voice = currentVoice;
+    utterance.rate = Number(el.speedSelect.value) || 0.9;
+    utterance.pitch = 1;
+    utterance.onstart = () => {
+      if (myToken !== token) return;
+      speaking = true;
+      setStatus("PLAYING");
+    };
+    utterance.onend = () => {
+      if (myToken !== token) return;
+      speaking = false;
+      setStatus("READY");
+      lastSpokenScene = currentScene;
+      if (autoAdvance && currentScene < scenes.length - 1) {
+        window.setTimeout(() => {
+          if (!autoAdvance || myToken !== token) return;
+          currentScene++;
+          renderScene();
+          speakCurrentScene();
+        }, 450);
+      } else {
+        autoAdvance = false;
+      }
+    };
+    utterance.onerror = (event) => {
+      if (myToken !== token || event.error === "canceled" || event.error === "interrupted") return;
+      speaking = false;
+      autoAdvance = false;
+      setStatus("AUDIO ERROR");
+      el.voiceMessage.className = "voice-message warning";
+      el.voiceMessage.textContent = "The selected voice could not speak this scene. Try another available voice or browser.";
+    };
+    lastUtterance = utterance;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  el.play.addEventListener("click", () => {
+    if ("speechSynthesis" in window && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      autoAdvance = true;
+      setStatus("PLAYING");
+      return;
+    }
+    autoAdvance = true;
+    speakCurrentScene();
+  });
+  el.pause.addEventListener("click", () => {
+    if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+      window.speechSynthesis.pause();
+      setStatus("PAUSED");
+    }
+  });
+  el.stop.addEventListener("click", () => stopSpeech(true));
+  el.restart.addEventListener("click", () => {
+    stopSpeech(true);
+    speakCurrentScene();
+  });
+  el.previous.addEventListener("click", () => goToScene(currentScene - 1, true));
+  el.next.addEventListener("click", () => goToScene(currentScene + 1, true));
+
+  el.languageSelect.addEventListener("change", () => {
+    stopSpeech(true);
+    selectedLanguage = el.languageSelect.value;
+    refreshVoices();
+    updateNarrationText();
+  });
+  el.voiceSelect.addEventListener("change", () => {
+    const candidates = matchingVoices();
+    currentVoice = candidates[Number(el.voiceSelect.value)] || null;
+    stopSpeech(true);
+  });
+  el.speedSelect.addEventListener("change", () => {
+    if (speaking) {
+      const shouldContinue = autoAdvance;
+      stopSpeech(false);
+      autoAdvance = shouldContinue;
+      speakCurrentScene();
+    }
+  });
+
+  buildSceneButtons();
+  renderScene();
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    window.speechSynthesis.onvoiceschanged = refreshVoices;
+    window.setTimeout(refreshVoices, 700);
+  } else {
+    refreshVoices();
+  }
+})();
+</script>
+
+</body>
+</html>
